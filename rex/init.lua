@@ -64,7 +64,9 @@ rex.bind(P .. "w", "pane.go_to")
 
 -- fzf pickers (~/.config/rex/*.sh) run in a temporary bottom split. Switching
 -- sessions from them needs Remote Control on (Settings > Server), since the
--- request comes from the script, not the app.
+-- request comes from the script, not the app. The scripts name the live app
+-- with `rex -C`, because after a reconnect the server briefly keeps the old
+-- app client too, and an un-targeted `rex do` then sends nothing.
 -- The full rex path goes through the "Current" link, so it survives updates.
 local HOME = os.getenv("HOME")
 local REX = HOME .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
